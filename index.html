@@ -1,32 +1,271 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kimuanda | GCCP 2026 Video Pitch</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top left,#123e40,transparent 58%),#08151e;color:#f5fbfb;font:16px/1.5 system-ui,sans-serif;min-height:100vh}
-main{width:min(92%,1000px,112vh);margin:auto;padding:4vh 0}
-header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{font-size:clamp(25px,4vw,36px);margin:0;letter-spacing:.06em}
-span{color:#82ebcd;letter-spacing:.13em;font-weight:600;font-size:12px}
-p{color:#c3d7d9;margin:.3em 0 1.4em;font-size:clamp(16px,2vw,20px)}
-video{width:100%;aspect-ratio:16/9;object-fit:contain;display:block;background:#000;border-radius:12px;outline:1px solid #ffffff25;box-shadow:0 12px 40px #0004}
-footer{margin-top:20px;color:#b4c9cf;font-size:14px}
-a{color:#82ebcd;text-underline-offset:4px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08151e">
+
+  <title>Kimuanda | GCCP 2026 Video Pitch</title>
+  <meta name="description"
+        content="Kimuanda — territorial, business and operational intelligence powered by Earth observation and AI.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      color-scheme: dark;
+      --background: #08151e;
+      --surface: #10252e;
+      --accent: #82ebcd;
+      --text: #f5fbfb;
+      --muted: #b4c9cf;
+      --border: #ffffff20;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(
+          ellipse at 8% 0%,
+          #155052 0%,
+          transparent 55%
+        ),
+        radial-gradient(
+          ellipse at 100% 100%,
+          #10343b 0%,
+          transparent 45%
+        ),
+        var(--background);
+      color: var(--text);
+      font: 16px/1.6 system-ui, -apple-system,
+            BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    main {
+      width: min(92%, 960px);
+      margin: 0 auto;
+      padding: clamp(32px, 7vh, 76px) 0 32px;
+    }
+
+    header,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    header {
+      margin-bottom: 32px;
+    }
+
+    .brand {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 750;
+      letter-spacing: .12em;
+    }
+
+    .program {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .intro {
+      max-width: 720px;
+      margin-bottom: 26px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(25px, 4vw, 36px);
+      line-height: 1.2;
+      letter-spacing: -.035em;
+    }
+
+    .description {
+      margin: 0;
+      color: #c3d7d9;
+      font-size: clamp(16px, 2vw, 19px);
+    }
+
+    .video-frame {
+      overflow: hidden;
+      padding: 8px;
+      background: linear-gradient(135deg, #ffffff12, #ffffff04);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 24px 70px #0005;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #000;
+      border-radius: 11px;
+    }
+
+    .video-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 4px 4px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      text-underline-offset: 4px;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    a:focus-visible,
+    video:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .open-video {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 650;
+    }
+
+    footer {
+      margin-top: 42px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-brand {
+      color: var(--text);
+      font-weight: 650;
+      letter-spacing: .04em;
+    }
+
+    @media (max-width: 560px) {
+      main {
+        width: 92%;
+        padding-top: 28px;
+      }
+
+      header {
+        margin-bottom: 28px;
+      }
+
+      .video-frame {
+        padding: 5px;
+        border-radius: 13px;
+      }
+
+      .video-caption {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      main {
+        animation: appear .65s ease-out both;
+      }
+
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    }
+  </style>
 </head>
+
 <body>
-<main>
-<header><h1>KIMUANDA</h1><span>GCCP 2026 &nbsp; / &nbsp; VIDEO PITCH</span></header>
-<p>Territorial, business and operational intelligence grounded in knowledge and evidence.</p>
-<video controls playsinline preload="metadata"
-       aria-label="Kimuanda video pitch"
-       src="Video/Yusbel.mp4"></video>
-<footer>Global Commercialization Certification Program<a href="Video/Yusbel.mp4" target="_blank" rel="noopener">
-  Open video (MP4) ↗
-</a>Open video (MP4) ↗</a></footer>
-</main>
+  <main>
+    <header>
+      <h1 class="brand">KIMUANDA</h1>
+      <span class="program">GCCP 2026 / Video Pitch</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">Earth observation · AI · Decision intelligence</p>
+
+      <h2>Turning changes on the ground into informed decisions.</h2>
+
+      <p class="description">
+        Territorial, business and operational intelligence
+        grounded in knowledge and evidence.
+      </p>
+    </section>
+
+    <section aria-label="Kimuanda video presentation">
+      <div class="video-frame">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          aria-label="Kimuanda video pitch">
+          <source src="Video/Yusbel.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+          <a href="Video/Yusbel.mp4">Open the video directly.</a>
+        </video>
+      </div>
+
+      <div class="video-caption">
+        <span>Kimuanda · Global Commercialization Certification Program</span>
+
+        <a
+          class="open-video"
+          href="Video/Yusbel.mp4"
+          target="_blank"
+          rel="noopener">
+          Open video separately <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span class="footer-brand">KIMUANDA</span>
+      <span>GCCP 2026 · Video Pitch</span>
+    </footer>
+  </main>
 </body>
 </html>
